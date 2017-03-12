@@ -5,7 +5,7 @@
 After a short research on the design and implementation of [rqlite](https://github.com/rqlite/rqlite)
  and [actordb](www.actordb.com), TableDB with Raft replication will be started with the NPL Raft implemetation, which is (probably) the fundamental of this project. If we have finish this, we could consider to add more functional features like actordb.
 
-TableDB with Raft implemetation will be much like rqlite, the only difference is TableDB's replication is one the table(collection) level, while rqlite is on the whole sqlite datebase level, which may have multiple tables.
+TableDB with Raft implemetation will be much like rqlite, the only difference is TableDB's replication is on the table(collection) level, while rqlite is on the whole sqlite datebase(which may have multiple tables) level.
 
 
 A much coarse roadmap：
