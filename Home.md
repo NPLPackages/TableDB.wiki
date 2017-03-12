@@ -10,12 +10,12 @@ TableDB with Raft implemetation will be much like rqlite, the only difference is
 
 A much coarse roadmap：
 
-- Implement Raft consensus with NPL, according to the [raft paper](https://raft.github.io/raft.pdf) and [jraft](https://github.com/datatechnology/jraft)
-- Add more abstract interface to TableDB to adapt to the Raft, with reference to [rqlite](https://github.com/rqlite/rqlite)
+- Implement Raft consensus with NPL, according to the [Raft paper](https://raft.github.io/raft.pdf) and [jraft](https://github.com/datatechnology/jraft)
+- Add more abstract interface to TableDB to adapt to the Raft consensus, with reference to [rqlite](https://github.com/rqlite/rqlite)
 
 ## NPL Raft implementation
 
-In order get a quick(in one month) and correct NPL Raft implementation, it will be helpful to refer to an existing (full feature and correct) implementation. After several days' dig into NPL and various [implementations](https://raft.github.io/#implementations) on the raft consensus website, I choose [jraft](https://github.com/datatechnology/jraft), a Java implemetation. There are several reasons for this:
+In order to get a quick(in one month), full feature and correct NPL Raft implementation, it will be helpful to refer to an existing (full feature and correct) implementation. After several days' digging into NPL and various [Raft implementations](https://raft.github.io/#implementations) on the raft consensus website, I choose [jraft](https://github.com/datatechnology/jraft), a Java implemetation. There are several reasons for this:
  * NPL is recommended to an [OO style coding] (https://github.com/LiXizhi/NPLRuntime/wiki/ObjectOriented)
  * jraft is full feature, correct and still under maintenance 
  * jraft is straight forward, and have a good understandability, much thanks to the good Java OO style
