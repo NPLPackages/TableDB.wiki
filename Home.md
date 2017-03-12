@@ -2,12 +2,22 @@
 
 ## Roadmap
 
-参考了rqlite及actordb的设计实现，对TableDB添加raft模式的replication机制，打算从最基础的做起（也是项目的根本需求）。
-之后可以再考虑有无必要借鉴actordb的架构，在此之上加功能。
+After a short research on the design and implementation of [rqlite](https://github.com/rqlite/rqlite)
+ and [actordb](www.actordb.com), TableDB with Raft replication will be started with the NPL Raft implemetation, which is (probably) the fundamental of this project. If we have finish this, we could consider to add more functional features like actordb.
 
-最基础的其实也是rqlite主要实现的功能，区别是rqlite是针对整个sqlite数据库的复制，tabledb是针对单个表。
+TableDB with Raft implemetation will be much like rqlite, the only difference is TableDB's replication is one the table(collection) level, while rqlite is on the whole sqlite datebase level, which may have multiple tables.
 
-以下是较粗的开发流程：
 
-- 参照raft论文及etcd/raft实现（GO），用NPL实现raft算法
-- 参照rqlite实现，将TableDB现有读写接口进行抽象，以适应raft算法
+A much coarse roadmap：
+
+- Implement Raft consensus with NPL, according to the [raft paper](https://raft.github.io/raft.pdf) and [jraft](https://github.com/datatechnology/jraft)
+- Add more abstract interface to TableDB to adapt to the Raft, with reference to [rqlite](https://github.com/rqlite/rqlite)
+
+## NPL Raft implementation
+
+In order get a quick(in one month) and correct NPL Raft implementation, it will be helpful to refer to an existing (full feature and correct) implementation. After several days' dig into NPL and various [implementations](https://raft.github.io/#implementations) on the raft consensus website, I choose [jraft](https://github.com/datatechnology/jraft), a Java implemetation. There is several reasons for this:
+ * NPL is recommended to an [OO style coding] (https://github.com/LiXizhi/NPLRuntime/wiki/ObjectOriented)
+ * jraft is full feature, correct and still under maintenance 
+ * jraft is straight forward, and have a good understandability, much thanks to the Java OO style
+
+
