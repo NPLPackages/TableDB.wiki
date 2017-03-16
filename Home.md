@@ -16,7 +16,7 @@ A much coarse roadmap：
 ## NPL Raft implementation
 
 In order to get a quick(in one month), full feature and correct NPL Raft implementation, it will be helpful to refer to an existing (full feature and correct) implementation. After several days' digging into NPL and various [Raft implementations](https://raft.github.io/#implementations) on the raft consensus website, I choose [jraft](https://github.com/datatechnology/jraft), a Java implemetation. There are several reasons for this:
- * NPL is recommended to an [OO style coding] (https://github.com/LiXizhi/NPLRuntime/wiki/ObjectOriented)
+ * NPL is recommended to an [OO style coding](https://github.com/LiXizhi/NPLRuntime/wiki/ObjectOriented)
  * jraft is full feature, correct and still under maintenance 
  * jraft is straight forward, and have a good understandability, much thanks to the good Java OO style
 
