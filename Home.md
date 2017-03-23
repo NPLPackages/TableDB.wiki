@@ -12,7 +12,7 @@ A much coarse roadmap：
 
 - Implement Raft consensus with NPL, according to the [Raft paper](https://raft.github.io/raft.pdf) and [jraft](https://github.com/datatechnology/jraft)
   * [x] Leader election
-  * [ ] Log replication
+  * [x] Log replication
   * [ ] Cluster membership changes
   * [ ] Log compaction
   * [ ] Client interaction
