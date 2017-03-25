@@ -15,7 +15,7 @@ A much coarse roadmap：
   * [x] Log replication
   * [ ] Cluster membership changes
   * [ ] Log compaction
-  * [ ] Client interaction
+  * [x] Client interaction
 - Add more abstract interface to TableDB to adapt to the Raft consensus, with reference to [rqlite](https://github.com/rqlite/rqlite)
 
 ## NPL Raft implementation
