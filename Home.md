@@ -10,13 +10,14 @@ TableDB with Raft implemetation will be much like rqlite, the only difference is
 
 A much coarse roadmap：
 
-- Implement Raft consensus with NPL, according to the [Raft paper](https://raft.github.io/raft.pdf) and [jraft](https://github.com/datatechnology/jraft)
+- ~~Implement Raft consensus with NPL, according to the [Raft paper](https://raft.github.io/raft.pdf) and [jraft](https://github.com/datatechnology/jraft)~~
   * [x] Leader election
   * [x] Log replication
-  * [ ] Cluster membership changes
-  * [ ] Log compaction
+  * [x] Cluster membership changes
+  * [x] Log compaction
   * [x] Client interaction
 - Add more abstract interface to TableDB to adapt to the Raft consensus, with reference to [rqlite](https://github.com/rqlite/rqlite)
+- Test. Test correctness and performance of the implementation, and fix.
 
 ## NPL Raft implementation
 
