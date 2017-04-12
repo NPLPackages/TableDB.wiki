@@ -37,7 +37,7 @@ On the basis of NPL Raft implementation, TableDB Raft implementation will be muc
 
 becaue we don't have sqlite wal hook in the NPLRuntime and we also want to keep the features in TableDB, actordb and  rqlite 's implementation will not be feasible. But we can borrow the consistency levels from rqlite.
 
-But it still not hard.
+it is still not hard.
 
 ### Log Entry
 utilize the msg in `IORequest:Send`, the log entry looks like below:
