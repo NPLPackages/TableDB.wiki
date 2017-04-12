@@ -31,7 +31,7 @@ In order to get a quick(in one month), full feature and correct NPL Raft impleme
 
 On the basis of NPL Raft implementation, TableDB Raft implementation will be much easier. But the implementation can differ much, with the compare between actordb and rqlite.
 
-* rqlite is easy, it simply use SQL statement as its Raft Log Entry.
+* rqlite is easy, it simply use SQL statement as its Raft Log Entry. But we can borrow the consistency levels from rqlite.
 * actordb goes more complicate:
   > Actors are replicated using the Raft distributed consensus protocol. Raft requires a write log to operate. Because our two engines are connected through the SQLite WAL module, Raft replication is a natural fit. Every write to the database is an append to WAL. For every append we send that data to the entire cluster to be replicated. Pages are simply inserted to WAL on all nodes. This means the leader executes the SQL, but the followers just append to WAL. 
 
