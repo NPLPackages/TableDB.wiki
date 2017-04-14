@@ -5,7 +5,7 @@
 After a short research on the design and implementation of [rqlite](https://github.com/rqlite/rqlite)
  and [actordb](http://www.actordb.com), TableDB with Raft replication will be started with the NPL Raft implemetation, which is (probably) the fundamental of this project. If we have finish this, we could consider to add more functional features like actordb.
 
-TableDB with Raft implemetation will be much like rqlite, the only difference is TableDB's replication is on the table(collection) level, while rqlite is on the whole sqlite datebase(which may have multiple tables) level.
+TableDB with Raft implemetation will be much like rqlite, ~~the only difference is TableDB's replication is on the table(collection) level, while rqlite is on the whole sqlite datebase(which may have multiple tables) level~~，the replication level can be in a higher layer.
 
 
 A much coarse roadmap：
@@ -80,33 +80,12 @@ end
 
 
 ### Interface
-the client interface keeps unchanged, but need a little hack at `script/TableDB/Collection.lua`. And could use as below
-```lua
-NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-NPL.load("(gl)script/TableDB/Collection.lua");
-local Collection = commonlib.gettable("TableDB.Collection");
--- where the hack happens
-TableDatabase.Collection = Collection
+the client interface keeps unchanged, we can provide a `script/TableDB/RaftSqliteStore.lua`, which will send the Log Entry above to the raft cluster in each interface and could also consider consistency levels.
 
-local db = TableDatabase:new();
 
--- clear all data
-local err, data = db.User:makeEmpty({});
+### Snapshot
 
--- add record
-local user = db.User:new({name="LXZ", password="123"});
-local err, data = user:save();   
-echo(data);
+There is a problem with sqlite's snapshot, rqlite use sqlite's [Online Backup API](https://www.sqlite.org/backup.html). But NPLRuntime does not have, NPLRuntime embed [Lua-Sqlite3](https://www.mroth.net/lua-sqlite3/), which is a much old version(latest version is May 2006), we can replace with (or add) [LuaSQLite3](http://lua.sqlite.org/index.cgi/home) which add backup support at [2016-11-03](http://lua.sqlite.org/index.cgi/timeline). The authors is also the `ls_sqlite3.c` in luasql which NPLRuntime also embed. Should we consider this or use the "Historical way" in [Online Backup API](https://www.sqlite.org/backup.html)?
 
-local User = db.User; 
-local user = User:findOne({name="LXZ"});
-User:updateOne({name="LXZ"}, {password="312"}, function(err) end);
-```
-
-`script/TableDB/Collection.lua` will send the Log Entry above to the raft cluster in each interface and could consider consistency levels.
 
 The above strategy will need least code.
-
-
-
