@@ -82,10 +82,13 @@ end
 ### Interface
 the client interface keeps unchanged, we can provide a `script/TableDB/RaftSqliteStore.lua`, which will send the Log Entry above to the raft cluster in each interface and could also consider consistency levels.
 
+#### Callbacks
+the original interfaces has callbacks, how to achieve this in the cluster mode??
+
 
 ### Snapshot
 
-There is a problem with sqlite's snapshot, rqlite use sqlite's [Online Backup API](https://www.sqlite.org/backup.html). But NPLRuntime does not have, NPLRuntime embed [Lua-Sqlite3](https://www.mroth.net/lua-sqlite3/), which is a much old version(latest version is May 2006), we can replace with (or add) [LuaSQLite3](http://lua.sqlite.org/index.cgi/home) which add backup support at [2016-11-03](http://lua.sqlite.org/index.cgi/timeline) and its API is much similar with [Lua-Sqlite3](https://www.mroth.net/lua-sqlite3/) which we use in `SqliteStore.lua`. The authors is also the `ls_sqlite3.c` in luasql which NPLRuntime also embed. Should we consider this or use the "Historical way" in [Online Backup API](https://www.sqlite.org/backup.html)?
+Like rqlite, we use sqlite's [Online Backup API](https://www.sqlite.org/backup.html) to make snapshot.
 
 
-The above strategy will need least code.
+
