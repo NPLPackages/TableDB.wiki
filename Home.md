@@ -83,7 +83,7 @@ end
 the client interface keeps unchanged, we can provide a `script/TableDB/RaftSqliteStore.lua`, which will send the Log Entry above to the raft cluster in each interface and could also consider consistency levels.
 
 #### Callbacks
-the original interfaces has callbacks, how to achieve this in the cluster mode??
+the original interfaces has callbacks, we achieve this in a async way, so the exec sequence in the test methods is not defined. How to handle this?
 
 
 ### Snapshot
