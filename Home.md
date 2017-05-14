@@ -47,12 +47,13 @@ function RaftLogEntryValue:new(query_type, collection, query)
       query_type = query_type, 
       collection = collection:ToData(),
       query = query, 
+      cb_index = index,
+      serverId = serverId,
     };
     setmetatable(o, self);
     return o;
 end
 ```
-
 
 ### State Machine
 and commint in state machine looks like below:
@@ -71,24 +72,29 @@ function RaftTableDB:commit(logIndex, data)
     NPL.load("(gl)script/ide/System/Database/IORequest.lua");
     local IORequest = commonlib.gettable("System.Database.IORequest");
     -- a dedicated IOThread
-    IORequest:Send(raftLogEntryValue.query_type, collection, raftLogEntryValue.query);
+    IORequest:Send(raftLogEntryValue.query_type, collection, raftLogEntryValue.query,
+        function (err, data)
+            local msg = {
+                err = err,
+                data = data,
+                cb_index = raftLogEntryValue.cb_index,
+            }
+            RTDBRequestRPC(nil, raftLogEntryValue.serverId, msg)
 
+        end);
     self.commitIndex = logIndex;
 end
 ```
 
 
-
 ### Interface
-the client interface keeps unchanged, we can provide a `script/TableDB/RaftSqliteStore.lua`, which will send the Log Entry above to the raft cluster in each interface and could also consider consistency levels.
+the client interface keeps unchanged, we provide a `script/TableDB/RaftSqliteStore.lua`, This also need to add `StorageProvider:SetStorageClass(raftSqliteStore)` method to `StorageProvider`. RaftSqliteStore will send the Log Entry above to the raft cluster in each interface and could also consider consistency levels.
 
 #### Callbacks
-the original interfaces has callbacks, we achieve this in a async way, so the exec sequence in the test methods is not defined. Now we make the connect to be sync to alleviate the effect.
-
+Like the original interfaces, callbacks is also implemented in a async way. But we make the connect to be sync to alleviate the effect.
 
 ### Snapshot
 
 Like rqlite, we use sqlite's [Online Backup API](https://www.sqlite.org/backup.html) to make snapshot.
-
 
 
