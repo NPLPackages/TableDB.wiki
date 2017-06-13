@@ -95,6 +95,8 @@ Like rqlite, we use sqlite's [Online Backup API](https://www.sqlite.org/backup.h
 
 
 ## Implementation
+Raft core logic is in `RaftServer`. TableDB is implemented as Raft Statemachine, see `RaftTableDBStateMachine`.
 
 ### Network/Communication
 The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDBRequestRPC`. `RaftRequestRPC` is used in Raft level and `RTDBRequestRPC` in TableDB level. They are both used in a `Full Duplex` way, that is, they are not only used to send request but also recv response. For `RaftRequestRPC`, see `RpcListener:startListening` and `PeerServer:SendRequest`. For `RTDBRequestRPC`, see `RaftTableDBStateMachine:start`, `RaftClient:tryCurrentLeader` and `RaftTableDBStateMachine:start2`.
+
