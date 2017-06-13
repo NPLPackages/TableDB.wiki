@@ -66,22 +66,18 @@ and commint in state machine looks like below:
 function RaftTableDB:commit(logIndex, data)
     -- data is logEntry.value
     local raftLogEntryValue = RaftLogEntryValue:fromBytes(data);
-    NPL.load("(gl)script/ide/System/Database/IOThread.lua");
-    local IOThread = commonlib.gettable("System.Database.IOThread");
-    local collection = IOThread:GetSingleton():GetServerCollection(raftLogEntryValue.collection)
-    NPL.load("(gl)script/ide/System/Database/IORequest.lua");
-    local IORequest = commonlib.gettable("System.Database.IORequest");
-    -- a dedicated IOThread
-    IORequest:Send(raftLogEntryValue.query_type, collection, raftLogEntryValue.query,
-        function (err, data)
-            local msg = {
-                err = err,
-                data = data,
-                cb_index = raftLogEntryValue.cb_index,
-            }
-            RTDBRequestRPC(nil, raftLogEntryValue.serverId, msg)
-
-        end);
+    local cbFunc = function(err, data)
+        local msg = {
+            err = err,
+            data = data,
+            cb_index = raftLogEntryValue.cb_index,
+        }
+        -- send Response
+        RTDBRequestRPC(nil, raftLogEntryValue.serverId, msg)
+    end;
+    collection[raftLogEntryValue.query_type](collection, raftLogEntryValue.query.query,
+            raftLogEntryValue.query.update or raftLogEntryValue.query.replacement,
+            cbFunc);
     self.commitIndex = logIndex;
 end
 ```
