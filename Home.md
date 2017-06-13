@@ -94,3 +94,7 @@ Like the original interfaces, callbacks is also implemented in a async way. But 
 Like rqlite, we use sqlite's [Online Backup API](https://www.sqlite.org/backup.html) to make snapshot.
 
 
+## Implementation
+
+### Network/Communication
+The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDBRequestRPC`. `RaftRequestRPC` is used in Raft level and `RTDBRequestRPC` in TableDB level. They are both used in a `Full Duplex` way, that is, they are not only used to send request but also recv response. For `RaftRequestRPC`, see `RpcListener:startListening` and `PeerServer:SendRequest`. For `RTDBRequestRPC`, see `RaftTableDBStateMachine:start`, `RaftClient:tryCurrentLeader` and `RaftTableDBStateMachine:start2`.
