@@ -16,8 +16,8 @@ A much coarse roadmap：
   * [x] Cluster membership changes
   * [x] Log compaction
   * [x] Client interaction
-- Add more abstract interface to TableDB to adapt to the Raft consensus, with reference to [rqlite](https://github.com/rqlite/rqlite)
-- Test. Test correctness and performance of the implementation, and fix.
+- ~~Add more abstract interface to TableDB to adapt to the Raft consensus, with reference to [rqlite](https://github.com/rqlite/rqlite)~~
+- ~~Test. Test correctness and performance of the implementation~~, and fix.
 
 ## NPL Raft
 
