@@ -120,6 +120,30 @@ TableDBApp:App -> create RaftSqliteStore && TableDB StateMachine -> create RaftC
 ```
 
 ### Usage
+At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json`:
+
+```javascript
+{
+	"logIndex": 0,
+	"lastLogIndex": 0,
+	"servers":[
+	   {
+		   "id": 1,
+		   "endpoint": "tcp://localhost:9001"
+	   },
+	   {
+		   "id": 2,
+		   "endpoint": "tcp://localhost:9002"
+	   },
+	   {
+		   "id": 3,
+		   "endpoint": "tcp://localhost:9003"
+	   }
+	]
+}
+```
+
+there are several scripts (`setup.bat`, `addsrv.bat`, `stopNPL.bat`) to facillitate the deployment. see setup folder
 
 
 ### Network/Communication
