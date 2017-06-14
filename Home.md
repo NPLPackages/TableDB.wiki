@@ -96,9 +96,10 @@ Like rqlite, we use sqlite's [Online Backup API](https://www.sqlite.org/backup.h
 
 ## Implementation
 Raft core logic is in `RaftServer`. TableDB is implemented as Raft Statemachine, see `RaftTableDBStateMachine`.
+below is Figure1 in the raft thesis. It tells the way of the process and replicated_statemachine_architechture.
 
-XXX: add img in Figure1 raft.pdf
 
+![replicated_statemachine_architechture](https://github.com/NPLPackages/TableDB/blob/develop/wiki/img/replicated_statemachine_architechture.png)
 ### Source Code achitechture
 
 
