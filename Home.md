@@ -101,6 +101,23 @@ below is Figure1 in the raft thesis. It tells the process of a Raft replicated s
 ![replicated_statemachine_architechture](https://github.com/NPLPackages/TableDB/blob/develop/wiki/img/replicated_statemachine_architechture.png)
 ### Source Code achitechture
 
+#### Server side
+```lua
+TableDBApp:App -> create RpcListener && TableDB StateMachine -> set RaftParameters -> create RaftContext -> RaftConsensus.run
+	RaftConsensus.run -> create RaftServer -> start TableDB StateMachine -> RpcListener:startListening
+		RaftServer: has several PeerServers, and ping heartbeat at small random interval when it is the leader
+		RpcListener: at Raft level, route message to RaftServer
+		TableDB StateMachine: TableDB level, call messageSender to send message to RaftServer
+```
+
+#### Client side
+```lua
+TableDBApp:App -> create RaftSqliteStore && TableDB StateMachine -> create RaftClient -> RaftSqliteStore:setRaftClient -> send commands to the cluster
+	commands: appendEntries, addServer, removeServer.
+	send commands to the cluster：will retry
+	RaftSqliteStore: use RaftClient send various commands to Cluster and handle response.
+	TableDB StateMachine: send response to the client when the command is committed.
+```
 
 ### Usage
 
