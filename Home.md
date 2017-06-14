@@ -120,7 +120,7 @@ TableDBApp:App -> create RaftSqliteStore && TableDB StateMachine -> create RaftC
 ```
 
 ### Usage
-At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json`:
+At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json`):
 
 ```javascript
 {
@@ -147,5 +147,7 @@ there are several scripts (`setup.bat`, `addsrv.bat`, `stopNPL.bat`) to facillit
 
 
 ### Network/Communication
-The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDBRequestRPC`. `RaftRequestRPC` is used in Raft level and `RTDBRequestRPC` in TableDB level. They are both used in a `Full Duplex` way, that is, they are not only used to send request but also recv response. For `RaftRequestRPC`, see `RpcListener:startListening` and `PeerServer:SendRequest`. For `RTDBRequestRPC`, see `RaftTableDBStateMachine:start`, `RaftClient:tryCurrentLeader` and `RaftTableDBStateMachine:start2`.
+The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDBRequestRPC`. `RaftRequestRPC` is used in Raft level and `RTDBRequestRPC` in TableDB level. They are both used in a `Full Duplex` way, that is, they are not only used to send request but also recv response. 
+* For `RaftRequestRPC`, see `RpcListener:startListening` and `PeerServer:SendRequest`. 
+* For `RTDBRequestRPC`, see `RaftTableDBStateMachine:start`, `RaftClient:tryCurrentLeader` and `RaftTableDBStateMachine:start2`.
 
