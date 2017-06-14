@@ -151,3 +151,9 @@ The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDB
 * For `RaftRequestRPC`, see `RpcListener:startListening` and `PeerServer:SendRequest`. 
 * For `RTDBRequestRPC`, see `RaftTableDBStateMachine:start`, `RaftClient:tryCurrentLeader` and `RaftTableDBStateMachine:start2`.
 
+
+### Snapshot
+* Snapshot is made for every collection in TableDB, that is, one collection one snapshot. And each collection can have multiple snapshots at different log index. The snapshot is not deleted at the moment(should we?).
+* Snapshot is created in a different thread, see `RaftTableDBStateMachine:createSnapshot`. If one Snapshot is failed to create, we try to copy the prev snapshot to current log index.
+
+
