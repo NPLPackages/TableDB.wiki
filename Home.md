@@ -157,19 +157,25 @@ The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDB
 * Snapshot is created in a different thread, see `RaftTableDBStateMachine:createSnapshot`. If one Snapshot is failed to create, we try to copy the prev snapshot to current log index.
 
 
-
 ## Phase 2
 Phase 2 will mainly boost the throughput performance with the following way:
-1. use sqlite's WAL log as the Raft log
+1. use sqlite's WAL log as the Raft log.（mainly)
 2. compress the log.
 
-### Question/Research
-1. actordb use 2 engines (sqlite and lmdb) which connected by WAL. we could employ this, but should in a progressive way.
-2. how to handle snapshot of the statemache? not handled in actoredb. we ignore too?
-3. either way will need to change the current raft implementation.
-4. LMDB is fast.
+### Research
+1. actordb use 2 engines (sqlite and lmdb) which are connected by WAL. we could employ this, and should in a progressive way.
+2. LMDB is fast. See Reference 1. and that's(30 Million per node) enough in our situation.
 > On smaller runs (30Million or less), LMDB came out on top on most of the metrics except for disk size. This is actually what we’d expect for B-trees: they’re faster the fewer keys you have in them.
-5. actordb may change the architecture ([other than sqlite and lmdb](https://github.com/biokoda/actordb/issues/48)), [this](https://github.com/biokoda/actordb/issues/38) may be a clue.
+3. actordb will change the architecture in the next version ([other than sqlite and lmdb](https://github.com/biokoda/actordb/issues/48)), [this](https://github.com/biokoda/actordb/issues/38) may be a clue about the new achitecture.
+4. either way need to change the current raft implementation.
+5. snapshot handle of the statemachine is not handled in actoredb. we could leave it as the previous. 
+
+### Plan/Roadmap
+a more practical roadmap:
+1. hack sqlite wal to get the wal data(may be frame) as the raft log.
+2. reorganize the Raft implementation to adapt to the wal, include deal with the sqlite checkpoint.
+3. test the throuput and fix.
+
 
 ### Reference
 1. [benchmarking-leveldb-vs-rocksdb-vs-hyperleveldb-vs-lmdb-performance](https://www.influxdata.com/benchmarking-leveldb-vs-rocksdb-vs-hyperleveldb-vs-lmdb-performance-for-influxdb/), [more results](https://gist.github.com/pauldix/db7dca9595e5c359ceb8)
