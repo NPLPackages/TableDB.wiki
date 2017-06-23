@@ -157,3 +157,23 @@ The Communication use `npl_mod/Raft/Rpc.lua`, include `RaftRequestRPC` and `RTDB
 * Snapshot is created in a different thread, see `RaftTableDBStateMachine:createSnapshot`. If one Snapshot is failed to create, we try to copy the prev snapshot to current log index.
 
 
+
+## Phase 2
+Phase 2 will mainly boost the throughput performance with the following way:
+1. use sqlite's WAL log as the Raft log
+2. compress the log.
+
+### Question/Research
+1. actordb use 2 engines (sqlite and lmdb) which connected by WAL. should we employ this?
+2. how to handle snapshot of the statemache? not handled in actoredb. we ignore?
+3. either way will need to change the current raft implementation.
+4. LMDB is fast, should we move such a big step.
+> On smaller runs (30Million or less), LMDB came out on top on most of the metrics except for disk size. This is actually what we’d expect for B-trees: they’re faster the fewer keys you have in them.
+5. actordb may change the architecture ([other than sqlite and lmdb](https://github.com/biokoda/actordb/issues/48)), [this](https://github.com/biokoda/actordb/issues/38) may be a clue.
+
+### Reference
+1. [benchmarking-leveldb-vs-rocksdb-vs-hyperleveldb-vs-lmdb-performance](https://www.influxdata.com/benchmarking-leveldb-vs-rocksdb-vs-hyperleveldb-vs-lmdb-performance-for-influxdb/), [more results](https://gist.github.com/pauldix/db7dca9595e5c359ceb8)
+2. [actordb-how-and-why-we-run-sqlite-on-top-of-lmdb](http://blog.biokoda.com/post/133121776825/actordb-how-and-why-we-run-sqlite-on-top-of-lmdb)
+3. [actordb-overview](http://www.actordb.com/docs-howitworks.html#overview)
+
+
