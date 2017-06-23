@@ -162,7 +162,7 @@ Phase 2 will mainly boost the throughput performance with the following way:
 1. use sqlite's WAL log as the Raft log.（mainly)
 2. compress the log.
 
-### Research
+### Survey
 1. actordb use 2 engines (sqlite and lmdb) which are connected by WAL. we could employ this, and should in a progressive way.
 2. LMDB is fast. See Reference 1. and that's(30 Million per node) enough in our situation.
 > On smaller runs (30Million or less), LMDB came out on top on most of the metrics except for disk size. This is actually what we’d expect for B-trees: they’re faster the fewer keys you have in them.
