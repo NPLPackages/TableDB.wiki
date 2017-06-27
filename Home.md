@@ -122,7 +122,7 @@ TableDBApp:App -> create RaftSqliteStore && TableDB StateMachine -> create RaftC
 ### Usage
 below is the structure of a server directory
 
-```lua
+```tree
 .
 ├── assets.log
 ├── cluster.json
@@ -150,8 +150,22 @@ below is the structure of a server directory
         ├── User.db-shm
         └── User.db-wal
 ```
+* `assets.log` and `log.txt` are NPL's log files.
+* `cluster.json` is the cluster servers's information, see below.
+* `config.properties` is **this** server's id.
+* `server.state` stores this server's Raft state, which is `term`, `commitIndex`, `votedFor`.
+* `snapshot` is the directory contains the snapshot of the statemachine.
+  * each snapshot contains 2 files.
+  * `$logIndex-$term_%collection_s.db` is the snapshot **data** of the statemachine.
+  * `$logIndex.cnf` is the cluster configure at the `logIndex`.
+* `store.data` stores this server's Raft log entries data, and `store.data.bak` is its backup.
+* `store.idx` stores the index data of `store.data`, index data is the file position of log entries in `store.data`. `store.idx.bak` is its backup.
+* `store.sti` stores this server's log start index. and `store.sti.bak` is its backup.
+* `temp/test_raft_database` is the rootFolder of TableDatabase.
 
-At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json`):
+> Note: we may move some state above into sqlite like actordb.
+
+At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json` and the `cluster.json` above):
 
 ```javascript
 {
