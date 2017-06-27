@@ -120,6 +120,37 @@ TableDBApp:App -> create RaftSqliteStore && TableDB StateMachine -> create RaftC
 ```
 
 ### Usage
+below is the structure of a server directory
+
+```lua
+.
+├── assets.log
+├── cluster.json
+├── config.properties
+├── log.txt
+├── server.state
+├── snapshot
+│   ├── 12-1_User_s.db
+│   ├── 12.cnf
+│   ├── 18-1_User_s.db
+│   ├── 18.cnf
+│   ├── 24-1_User_s.db
+│   ├── 24.cnf
+│   ├── 6-1_User_s.db
+│   └── 6.cnf
+├── store.data
+├── store.data.bak
+├── store.idx
+├── store.idx.bak
+├── store.sti
+├── store.sti.bak
+└── temp
+    └── test_raft_database
+        ├── User.db
+        ├── User.db-shm
+        └── User.db-wal
+```
+
 At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json`):
 
 ```javascript
