@@ -165,7 +165,40 @@ below is the structure of a server directory
 
 > Note: we may move some state above into sqlite like actordb.
 
-At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json` and the `cluster.json` above):
+
+#### Config
+To use TableDB Raft, u need to add a `tabledb.config.xml` file in the Tabledb `rootFolder`.
+```xml
+<tabledb>
+	<providers>
+		<provider type="TableDB.RaftSqliteStore" name="raft" file="(g1)npl_mod/TableDB/RaftSqliteStore.lua">./,localhost,9004,4,rtdb
+		</provider>
+	</providers>
+	<tables>
+		<table provider="raft" name="User1"/>
+		<table provider="raft" name="User2"/>
+		<table provider="raft" name="default" />
+	</tables>
+</tabledb>
+```
+Above is a example of the `Raft` provider config.
+
+* `provider` have 4 config,
+  * `type` is used in `commonlib.gettable(provider.attr.type)`. 
+  * `file` is used in `NPL.load(provider.attr.file)`. 
+  * `name` is the name of the provider, which is used in the `table` config.
+  * `values` is the init args used in provider `type`'s init method. 
+* `table` have 2 config, 
+  * `provider` is the name of the provider, correspond to the `name` in provider,
+  * `name` is the table name. If the name is `default`, the corresponding provider will be set to be default provider of the database. If `default` is not set, default provider will be `sqlite`.
+
+There are 4 `values`(args) in the above for raft init and separated by `,`.
+* `./` is the working directory for the node. The working directory should contain `clustor.json` file below.
+* `localhost` is the hostname of the node.
+* `9004` is port number for the node.
+* `rtdb` is the thread num running the `RaftServer`.
+
+At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json` or the `cluster.json` in the node's working directory):
 
 ```javascript
 {
