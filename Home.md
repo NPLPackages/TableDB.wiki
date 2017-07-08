@@ -167,7 +167,7 @@ below is the structure of a server directory
 
 
 #### Config
-To use TableDB Raft, u need to add a `tabledb.config.xml` file in the Tabledb `rootFolder`.
+To use TableDB Raft, we need to add a `tabledb.config.xml` file in the Tabledb `rootFolder`.
 ```xml
 <tabledb>
 	<providers>
@@ -181,9 +181,9 @@ To use TableDB Raft, u need to add a `tabledb.config.xml` file in the Tabledb `r
 	</tables>
 </tabledb>
 ```
-Above is a example of the `Raft` provider config.
+Above is an example of the `Raft` provider config.
 
-* `provider` have 4 config,
+* one `provider` has 4 configs,
   * `type` is used in `commonlib.gettable(provider.attr.type)`. 
   * `file` is used in `NPL.load(provider.attr.file)`. 
   * `name` is the name of the provider, which is used in the `table` config.
