@@ -196,7 +196,7 @@ There are 4 `values`(args) in the above for raft init and separated by `,`.
 * `./` is the working directory for the node. The working directory should contain `clustor.json` file below.
 * `localhost` is the hostname of the node.
 * `9004` is port number for the node.
-* `rtdb` is the thread num running the `RaftServer`.
+* `rtdb` is the thread name running the `RaftServer`.
 
 At each server's start up stage, they should know all their peers, this is a json config file like below (`setup/init-cluster.json` or the `cluster.json` in the node's working directory):
 
