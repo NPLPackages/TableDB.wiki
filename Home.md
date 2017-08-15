@@ -167,7 +167,8 @@ below is the structure of a server directory
 
 
 #### Config
-To use TableDB Raft, we need to add a `tabledb.config.xml` file in the Tabledb `rootFolder`.
+To use TableDB Raft, we need to add a `tabledb.config.xml` file in the Tabledb `rootFolder`. 
+> Note `npl_package/main` should not have the `rootFolder`, otherwise it will affect the application's `rootFolder` and its config. AND also care about the `Development directory` and `WorkingDir`.
 ```xml
 <tabledb>
 	<providers>
