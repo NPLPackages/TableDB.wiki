@@ -156,7 +156,7 @@ below is the structure of a server directory
 * `server.state` stores this server's Raft state, which is `term`, `commitIndex`, `votedFor`.
 * `snapshot` is the directory contains the snapshot of the statemachine.
   * each snapshot contains 2 files.
-  * `$logIndex-$term_%collection_s.db` is the snapshot **data** of the statemachine.
+  * `$logIndex-$term_$collection_s.db` is the snapshot **data** of the statemachine.
   * `$logIndex.cnf` is the cluster configure at the `logIndex`.
 * `store.data` stores this server's Raft log entries data, and `store.data.bak` is its backup.
 * `store.idx` stores the index data of `store.data`, index data is the file position of log entries in `store.data`. `store.idx.bak` is its backup.
