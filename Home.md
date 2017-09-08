@@ -255,6 +255,8 @@ a more practical roadmap:
 2. reorganize the Raft implementation to adapt to the wal, include deal with the sqlite checkpoint.
 3. test the throuput and fix.
 
+### Result
+1. `InsertThroughputNoIndex`: `a million` non-indexed insert operation with `1000` concurrent jobs takes `2167.81s`, while non-raft implementation takes `150.346s`, both with `paraengineclient_d.exe`, best effort with NPL.
 
 ### Reference
 1. [benchmarking-leveldb-vs-rocksdb-vs-hyperleveldb-vs-lmdb-performance](https://www.influxdata.com/benchmarking-leveldb-vs-rocksdb-vs-hyperleveldb-vs-lmdb-performance-for-influxdb/), [more results](https://gist.github.com/pauldix/db7dca9595e5c359ceb8)
