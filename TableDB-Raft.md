@@ -1,5 +1,5 @@
 Future Plan
 
 * adjust snapshot(or backup api)
-* client Rpc refactor
+* client, Rpc refactor
 * LMDB?
