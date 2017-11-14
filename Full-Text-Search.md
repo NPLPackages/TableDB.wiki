@@ -8,3 +8,4 @@ First we should implement it in local TableDB mode.
 * add fts5 support to NPLRuntime(maybe some lua bindings) and add test for fts5 in NPL layer
 * add option hint when use fts5, implement additional interface to Full text search(modify SqliteStore).
 * add more tests to full text search
+* add Chinese tokenizer plugin to fts5(maybe [jieba C API](https://github.com/yanyiwu/cjieba))
