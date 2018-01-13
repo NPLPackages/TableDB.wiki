@@ -5,6 +5,7 @@ Future Plan
 * ~Refact client, make it a separate File, facilitate the usage~
 * ~Refact Rpc, make Each RPC more clear~
 * ~see if we can utilize in-memory/temp database~, this is NO
+* LMDB?, maybe not
 * perhaps we could add *pipeline* to the tabledb interface, like [zookeeper](https://pdos.csail.mit.edu/6.824/papers/zookeeper-faq.txt)
   > Zookeeper "pipelines" the operations in the client API (create,
 delete, exists, etc). What pipelining means here is that these
@@ -17,4 +18,3 @@ many operations: after it issues the first, it can immediately issue a
 second one, and so on. This allows the client to achieve high
 throughput; it doesn't have to wait for each operation to complete
 before starting a second one.
-* LMDB?
