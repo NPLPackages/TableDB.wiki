@@ -1,4 +1,4 @@
-## Roadmap
+## Design
 
 After a short research on the design and implementation of [rqlite](https://github.com/rqlite/rqlite)
  and [actordb](http://www.actordb.com), TableDB with Raft replication will be started with the NPL Raft implemetation, which is (probably) the fundamental of this project. If we have finish this, we could consider to add more functional features like actordb.
