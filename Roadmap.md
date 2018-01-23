@@ -1,4 +1,4 @@
-Future Plan
+# Future Plan
 
 * adjust snapshot(or backup api), add backup to TableDB
 * ~injectWALPage should work with ordinary sql. TEST **high pri**~
@@ -18,3 +18,6 @@ many operations: after it issues the first, it can immediately issue a
 second one, and so on. This allows the client to achieve high
 throughput; it doesn't have to wait for each operation to complete
 before starting a second one.
+
+### Long term
+* Multi-Raft Group. This will be more complex.
