@@ -1,0 +1,1 @@
+* [Raft 一致性协议的关键点](https://zhuanlan.zhihu.com/p/30706032)
