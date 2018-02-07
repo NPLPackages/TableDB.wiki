@@ -27,7 +27,7 @@ In order to get a quick(in one month), full feature and correct NPL Raft impleme
 
 ## Puzzles
 
-Say we have 3 servers, A,B,C. A is supposed to be the leader. What if (A->B and C->B)'s network is broken, but (B->A and B->C works) what happens to the implementation?
+Say we have 3 servers, A,B,C. A is supposed to be the leader. What if (A->B and C->B)'s network is broken, but (B->A and B->C) works, what happens to the implementation?
 1. B will turn to candidate, B's term will increase 1.
 2. B send `requestVote` request to A and C.
 3. A and C should decline the vote to maintain correctness. Say B's log is delayed and A/C contains most recent commited logs
