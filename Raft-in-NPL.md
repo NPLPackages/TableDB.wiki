@@ -31,7 +31,10 @@ Consistency has many corner cases to handle, especially network problem.
 1. Say we have 3 servers, A,B,C. A is supposed to be the leader. What if (A->B and C->B)'s network is broken, but (B->A and B->C) works, what happens to the implementation?
    * B will turn to candidate, B's term will increase 1.
    * B send `requestVote` request to A and C.
-   * A and C should decline the vote to maintain correctness. Say B's log is delayed and A/C contains most recent commited logs
+   * A/C will update their `term` to B's `term`, empty `voteFor`(make `-1`), become *Follower* and compare their logs with B's log.
+   * if B's log is not up-to-date, A/C will become Candidate.
+
+   Think in another way: Say B's log is delayed and A/C contains most recent commited logs. A/C should decline the vote to maintain correctness.
 
 2. What happens when the network is recovered.
 
