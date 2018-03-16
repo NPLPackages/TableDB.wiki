@@ -1,7 +1,9 @@
 # Future Plan
 
 * adjust snapshot(or backup api), add backup to TableDB
-* fully usable in *keepwork*.
+* fully usable in *keepwork*
+* [client RPC retry and failover](https://github.com/NPLPackages/TableDB/wiki/Network-OR-Communication/_edit#client-rpc-retry-and-failover)
+
 * ~injectWALPage should work with ordinary sql. TEST **high pri**~
 * ~Refact client, make it a separate File, facilitate the usage~
 * ~Refact Rpc, make Each RPC more clear~
