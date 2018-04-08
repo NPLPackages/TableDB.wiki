@@ -1,6 +1,7 @@
 # Future Plan
 
 * adjust snapshot(or backup api), add backup to TableDB
+* adapt to [dqlite](https://github.com/CanonicalLtd/dqlite)'s [sqlite](https://github.com/CanonicalLtd/sqlite)'s interface
 * fully usable in *keepwork*
 * [client RPC retry and failover](https://github.com/NPLPackages/TableDB/wiki/Network-OR-Communication/_edit#client-rpc-retry-and-failover)
 
