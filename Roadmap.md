@@ -1,5 +1,6 @@
 # Future Plan
 
+tabledb首先是实现一个多线程，无配置的本地数据库（用户在PC，Android等跨平台设备上可用），前身是localdb(在哈奇的客户端和服务器都有使用)， tabledb在Paracraft中也有直接使用。 同时有我们希望NPLRuntime可以内置一个和代码一样具有分布式存储能力的模块。 所以需建立table db raft.  大概是这样的一个定位。 
 * adjust snapshot(or backup api), add backup to TableDB
 * adapt to [dqlite](https://github.com/CanonicalLtd/dqlite)'s [sqlite](https://github.com/CanonicalLtd/sqlite)'s interface
 * fully usable in *keepwork*
